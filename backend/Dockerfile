@@ -15,7 +15,7 @@ FROM base AS test
 COPY --from=deps /app /app
 RUN go test ./...
 
-FROM alpine:3.20 AS runtime
+FROM alpine:3.24 AS runtime
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=build /bin/api /bin/api
