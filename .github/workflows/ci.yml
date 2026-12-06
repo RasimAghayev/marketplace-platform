@@ -15,7 +15,7 @@ env:
   COMPOSE_FILE: infrastructure/compose/docker-compose.yml
   COMPOSE_PROFILES: dev
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  IMAGE_NAME: rasimaghayev/marketplace-platform
 
 jobs:
   lint:
