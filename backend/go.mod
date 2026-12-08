@@ -9,6 +9,6 @@ require (
 	github.com/redis/go-redis/v9 v9.5.0
 	github.com/rs/zerolog v1.32.0
 	go.mongodb.org/mongo-driver v1.15.0
-	github.com/shopspring/decimal v1.5.0
+	github.com/shopspring/decimal v1.6.0
 	github.com/stretchr/testify v1.9.0
 )
