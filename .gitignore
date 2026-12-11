@@ -9,6 +9,7 @@
 /backend/bin/
 /backend/vendor/
 test-*.out
+go.sum
 
 # Go workspace
 go.work
