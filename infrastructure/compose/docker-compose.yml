@@ -48,7 +48,7 @@ services:
       - "20002:6379"
 
   nats:
-    image: nats:2.10-alpine
+    image: nats:2.15-alpine
     profiles: [dev, test, prod]
     command: ["-js", "-m", "8222"]
     healthcheck:
