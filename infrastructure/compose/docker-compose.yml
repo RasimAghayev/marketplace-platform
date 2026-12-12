@@ -124,7 +124,7 @@ services:
       retries: 3
 
   prometheus:
-    image: prom/prometheus:v2.53.0
+    image: prom/prometheus:v2.55.1
     profiles: [observability]
     volumes:
       - ../../infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
