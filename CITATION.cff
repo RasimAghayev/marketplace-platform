@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "marketplace-platform"
+abstract: "Production-ready event-driven multi-tenant marketplace platform built with Go, Next.js, PostgreSQL, MongoDB, Redis, NATS, Docker and automated CI/CD."
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/marketplace-platform"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []
