@@ -17,13 +17,17 @@ func main() {
 	logger := zerolog.New(os.Stdout).With().Timestamp().Logger()
 
 	r := chi.NewRouter()
-	r.Get("/health/live", func(w http.ResponseWriter, r *http.Request) {
+	writeStatus := func(w http.ResponseWriter, body string) {
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintln(w, "alive")
+		if _, err := fmt.Fprintln(w, body); err != nil {
+			logger.Warn().Err(err).Msg("failed to write health response")
+		}
+	}
+	r.Get("/health/live", func(w http.ResponseWriter, _ *http.Request) {
+		writeStatus(w, "alive")
 	})
-	r.Get("/health/ready", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		fmt.Fprintln(w, "ready")
+	r.Get("/health/ready", func(w http.ResponseWriter, _ *http.Request) {
+		writeStatus(w, "ready")
 	})
 
 	addr := os.Getenv("ADDRESS")
@@ -32,8 +36,9 @@ func main() {
 	}
 
 	srv := &http.Server{
-		Addr:    addr,
-		Handler: r,
+		Addr:              addr,
+		Handler:           r,
+		ReadHeaderTimeout: 5 * time.Second,
 	}
 
 	go func() {
