@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/signal"
@@ -18,8 +18,10 @@ func main() {
 
 	r := chi.NewRouter()
 	writeStatus := func(w http.ResponseWriter, body string) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.WriteHeader(http.StatusOK)
-		if _, err := fmt.Fprintln(w, body); err != nil {
+		if _, err := io.WriteString(w, body+"\n"); err != nil {
 			logger.Warn().Err(err).Msg("failed to write health response")
 		}
 	}
