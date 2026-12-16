@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"io"
 	"net/http"
 	"os"
 	"os/signal"
@@ -21,7 +20,7 @@ func main() {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.WriteHeader(http.StatusOK)
-		if _, err := io.WriteString(w, body+"\n"); err != nil {
+		if _, err := w.Write([]byte(body + "\n")); err != nil {
 			logger.Warn().Err(err).Msg("failed to write health response")
 		}
 	}
