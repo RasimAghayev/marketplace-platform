@@ -1,0 +1,45 @@
+# Build context: ./backend (backend/Dockerfile, CI and compose).
+# The Dockerfile copies go.mod, go.sum and then the whole context (`COPY . .`) for the build and
+# `go test` stages, so Go sources and *_test.go files must stay in the context.
+
+# VCS and Docker metadata
+.git
+.gitignore
+.gitattributes
+.dockerignore
+Dockerfile
+
+# Dependencies and build output (modules come from `go mod download`)
+vendor/
+bin/
+*.exe
+*.test
+
+# Test and coverage artifacts
+coverage/
+coverage.out
+*.out
+*.prof
+*.lcov
+
+# Environment files: never send secrets to the daemon
+.env
+.env.*
+
+# Editors, OS files, logs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.log
+tmp/
+
+# CI configuration
+.github/
+.gitlab-ci.yml
+
+# Docs
+*.md

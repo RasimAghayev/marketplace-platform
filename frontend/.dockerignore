@@ -1,0 +1,56 @@
+# Build context: ./frontend (frontend/Dockerfile, CI and compose).
+# The Dockerfile copies package.json and package-lock.json, runs `npm ci`, then copies the whole context
+# (`COPY . .`) for the lint/test and build stages, so sources, configs, public/ and test files must stay.
+
+# VCS and Docker metadata
+.git
+.gitignore
+.gitattributes
+.dockerignore
+Dockerfile
+
+# Dependencies: installed in the image by `npm ci`; a host copy would overwrite them
+node_modules/
+
+# Build output and caches
+.next/
+out/
+build/
+dist/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Test and coverage artifacts
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+playwright-report/
+
+# Environment files: Next.js would read them at build time
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editors and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# CI configuration
+.github/
+.gitlab-ci.yml
+
+# Docs
+*.md
