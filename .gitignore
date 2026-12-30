@@ -49,7 +49,6 @@ Thumbs.db
 !env.example
 
 # Docker
-.dockerignore
 docker-compose.override.yml
 
 # Test coverage
