@@ -1,0 +1,18 @@
+# Build context for backend/Dockerfile. The build needs go.mod, go.sum and the Go sources
+# (cmd/ and any package directories); testdata/ must stay for `go test` in the test stage.
+.git
+.gitignore
+bin
+tmp
+coverage
+coverage.out
+*.out
+*.test
+*.prof
+*.log
+.env
+.env.*
+!.env.example
+*.md
+Dockerfile
+.dockerignore

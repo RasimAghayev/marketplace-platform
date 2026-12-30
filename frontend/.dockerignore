@@ -1,0 +1,18 @@
+# Build context for frontend/Dockerfile. The build needs package.json, package-lock.json,
+# app/, public/ and the config files (next.config.js, tsconfig.json, eslint.config.mjs).
+.git
+.gitignore
+node_modules
+.next
+out
+coverage
+*.lcov
+test-results
+playwright-report
+tmp
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
